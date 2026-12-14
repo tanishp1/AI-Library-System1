@@ -79,9 +79,9 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
-            "NAME": os.getenv("DB_NAME", "smart_library"),
-            "USER": os.getenv("DB_USER", "smart_library"),
-            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "NAME": os.getenv("DB_NAME", "smart-library"),
+            "USER": os.getenv("DB_USER", "smart-library"),
+            "PASSWORD": os.getenv("DB_PASSWORD", "Pawar@2003"),
             "HOST": os.getenv("DB_HOST", "127.0.0.1"),
             "PORT": os.getenv("DB_PORT", "3306"),
             "OPTIONS": {"charset": "utf8mb4"},
