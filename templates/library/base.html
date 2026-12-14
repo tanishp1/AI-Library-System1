@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>{% block title %}Smart Library{% endblock %} · Smart Library</title>
+  <link rel="stylesheet" href="{% static 'library/app.css' %}">
+  <script src="{% static 'library/app.js' %}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">SL</span><span>Smart<span class="brand-light">Library</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{% url 'home' %}">Catalogue</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'issue_list' %}">My loans</a>
+        <a href="{% url 'fine_list' %}">Fines</a>
+        {% if library_staff %}
+          <a href="{% url 'member_list' %}">Members</a>
+          <a href="{% url 'reports' %}">Reports</a>
+          {% if user.is_superuser or user.is_staff %}<a href="/admin/">Admin</a>{% endif %}
+        {% endif %}
+        <form class="nav-logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-link" type="submit">Sign out</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">Sign in</a>
+        <a class="nav-join" href="{% url 'register' %}">Join the library</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% if messages %}
+      <div class="message-stack" aria-live="polite">
+        {% for message in messages %}<div class="message message-{{ message.tags }}">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><span>Thoughtful reading, made simple.</span><span>AI-Based Smart Library Management System</span></footer>
+</body>
+</html>

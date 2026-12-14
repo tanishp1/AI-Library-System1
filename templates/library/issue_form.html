@@ -1,0 +1,16 @@
+{% extends "library/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="form-layout">
+  <div class="form-aside"><p class="eyebrow">CIRCULATION DESK</p><h1>Issue a book</h1><p>A due date is set automatically to {{ loan_days }} days from today.</p></div>
+  <div class="form-card"><h2>Select a member and book</h2>
+    <form method="post">{% csrf_token %}
+      {% for field in form %}
+        {% if field.name == "book" and book %}<div class="field-row"><label>Book</label><p class="readonly-value">{{ book.title }} — {{ book.author }}</p>{{ field.as_hidden }}</div>
+        {% else %}<div class="field-row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endif %}
+      {% endfor %}
+      <button class="button button-dark button-wide" type="submit">Confirm issue</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

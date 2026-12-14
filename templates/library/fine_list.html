@@ -1,0 +1,8 @@
+{% extends "library/base.html" %}
+{% block title %}Fines{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">FINE MANAGEMENT</p><h1>{% if library_staff %}Library fines{% else %}Your fines{% endif %}</h1><p>Overdue fines are calculated automatically when a book is returned.</p></section>
+<section class="section-block compact-section">
+{% if fines %}<div class="table-wrap"><table><thead><tr><th>Book</th>{% if library_staff %}<th>Member</th>{% endif %}<th>Amount</th><th>Status</th><th>Created</th>{% if library_staff %}<th>Action</th>{% endif %}</tr></thead><tbody>{% for fine in fines %}<tr><td>{{ fine.issue.book.title }}</td>{% if library_staff %}<td>{{ fine.issue.member }}</td>{% endif %}<td class="fine-amount">{{ fine.amount }}</td><td><span class="pill {% if fine.status == 'due' %}pill-danger{% else %}pill-active{% endif %}">{{ fine.get_status_display }}</span></td><td>{{ fine.created_at|date:"M j, Y" }}</td>{% if library_staff %}<td>{% if fine.status == 'due' %}<form class="inline-actions" method="post" action="{% url 'fine_update' fine.pk %}">{% csrf_token %}<button class="table-action" name="action" value="paid" type="submit">Mark paid</button><button class="table-action table-action-muted" name="action" value="waived" type="submit">Waive</button></form>{% else %}—{% endif %}</td>{% endif %}</tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><h3>No fines</h3><p>There are no fine records to show.</p></div>{% endif %}
+</section>
+{% endblock %}

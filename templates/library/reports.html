@@ -1,0 +1,15 @@
+{% extends "library/base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">LIBRARY INSIGHTS</p><h1>Reports &amp; analytics</h1><p>A quick view of collection activity and outstanding items.</p></section>
+<section class="stat-grid"><article class="stat-card"><span>Book titles</span><strong>{{ total_books }}</strong></article><article class="stat-card"><span>Members</span><strong>{{ total_members }}</strong></article><article class="stat-card"><span>Open loans</span><strong>{{ open_loans }}</strong></article><article class="stat-card stat-alert"><span>Overdue loans</span><strong>{{ overdue_loans|length }}</strong></article></section>
+<section class="section-block compact-section"><div class="section-heading"><div><p class="eyebrow">NEEDS ATTENTION</p><h2>Overdue books</h2></div></div>
+{% if overdue_loans %}<div class="table-wrap"><table><thead><tr><th>Book</th><th>Member</th><th>Due date</th><th>Days overdue</th></tr></thead><tbody>{% for loan in overdue_loans %}<tr><td>{{ loan.book.title }}</td><td>{{ loan.member }}</td><td class="text-danger">{{ loan.due_date|date:"M j, Y" }}</td><td>{{ loan.due_date|timesince }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-inline">No overdue loans. Nice work.</div>{% endif %}
+</section>
+<section class="section-block compact-section"><div class="section-heading"><div><p class="eyebrow">CIRCULATION</p><h2>Popular books</h2></div></div>
+{% if popular_books %}<div class="simple-list">{% for book in popular_books %}<div class="list-row"><div><strong>{{ book.title }}</strong><span>{{ book.author }} · {{ book.category }}</span></div><span>{{ book.loan_count }} loans</span></div>{% endfor %}</div>{% else %}<div class="empty-inline">There is not enough activity to rank books yet.</div>{% endif %}
+</section>
+<section class="section-block compact-section"><div class="section-heading"><div><p class="eyebrow">OUTSTANDING</p><h2>Fines due</h2></div><a class="text-link" href="{% url 'fine_list' %}">Manage fines ↗</a></div>
+{% if unpaid_fines %}<div class="table-wrap"><table><thead><tr><th>Member</th><th>Book</th><th>Amount</th></tr></thead><tbody>{% for fine in unpaid_fines %}<tr><td>{{ fine.issue.member }}</td><td>{{ fine.issue.book.title }}</td><td class="fine-amount">{{ fine.amount }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-inline">No fines are currently due.</div>{% endif %}
+</section>
+{% endblock %}
